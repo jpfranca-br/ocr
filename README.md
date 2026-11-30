@@ -2,6 +2,18 @@
 
 This repository provides a FastAPI-based Automatic License Plate Recognition (ALPR) service that exposes an HTTP endpoint on port **9999**. The service detects vehicles and license plates in uploaded images, recognises plate characters using YOLOv8, and returns structured JSON metadata alongside an annotated image saved to `alpr/output/`.
 
+## TL;DR
+
+- **What it is:** an HTTP service (FastAPI, port 9999) that finds vehicles and license plates in an uploaded image and reads the plate with YOLOv8. It returns JSON and saves an annotated image.
+- **Install:**
+  ```bash
+  git clone https://github.com/jpfranca-br/ocr.git && cd ocr
+  pip install -r requirements.txt
+  ```
+- **Add two YOLOv8 weight files:** `models/vehicle_plate.pt` (vehicle and plate detection) and `models/plate_recognition.pt` (characters).
+- **Run:** `uvicorn alpr.service:app --host 0.0.0.0 --port 9999`
+- **Test:** `curl -F "file=@car.jpg" http://localhost:9999/alpr`
+
 ## Requirements
 
 Install dependencies with:
